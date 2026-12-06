@@ -2,97 +2,53 @@ import "./Header.css";
 import logo_big from "/seraphin stemcorp.png";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { useState } from "react";
-import { IoMdClose } from "react-icons/io";
 import { useMusic } from "../../context/useMusic";
 import { MusicType } from "../../type/musicType";
-import getSongUrl from "../../utils/urlManager";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import type { Music } from "../../type/musicType";
+import SlidingMenu from "./SlidingMenu";
+
+function findLatestRelease(music: Map<MusicType, Music[]>) {
+  const releases = [
+    music.get(MusicType.ALBUM)?.[0],
+    music.get(MusicType.EP)?.[0],
+    music.get(MusicType.SINGLE)?.[0],
+  ].filter((release): release is Music => Boolean(release));
+
+  return releases.sort(
+    (a, b) =>
+      new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime(),
+  )[0];
+}
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-  const music = useMusic().musics;
-
-  const toggleMenu = () => {
-    setIsOpen((prev) => !prev);
-  };
-
-  const handleLinkClick = () => {
-    setIsOpen(false);
-  };
-
-  const findLatestRelease = () => {
-    if (!music) return null;
-
-    const latestAlbum = music.get(MusicType.ALBUM)?.[0];
-    const latestEp = music.get(MusicType.EP)?.[0];
-    const latestSingle = music.get(MusicType.SINGLE)?.[0];
-
-    const releases = [latestAlbum, latestEp, latestSingle].filter(Boolean);
-
-    if (releases.length === 0) {
-      return null;
-    }
-
-    return releases.sort((a, b) => {
-      const dateB = b?.releaseDate ? new Date(b.releaseDate).getTime() : 0;
-      const dateA = a?.releaseDate ? new Date(a.releaseDate).getTime() : 0;
-
-      return dateB - dateA;
-    })[0];
-  };
-
-  const latestRelease = findLatestRelease();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { t } = useTranslation();
+  const latestRelease = findLatestRelease(useMusic().musics);
 
   return (
     <header className="header">
-      {isOpen && (
-        <div className="menu-backdrop" onClick={() => setIsOpen(false)} />
-      )}
-
       <div id="left-spacer" className="spacer">
         <button
-          className="close-btn"
-          onClick={toggleMenu}
-          aria-label="Ouvrir le menu"
+          className="menu-toggle"
+          onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
+          aria-label={t("navigation.openMenu")}
+          aria-expanded={isMenuOpen}
+          aria-controls="sliding-menu"
         >
           <GiHamburgerMenu className="icon" />
         </button>
-
-        <div className={`side-menu ${isOpen ? "open" : ""}`}>
-          <button
-            className="close-btn"
-            onClick={toggleMenu}
-            aria-label="Fermer le menu"
-          >
-            <IoMdClose />
-          </button>
-
-          <nav className="side-nav">
-            <Link
-              to={getSongUrl(
-                latestRelease?.title || "",
-                latestRelease?.type || MusicType.ALBUM,
-              )}
-              onClick={handleLinkClick}
-            >
-              <span className="lastest-release-link">Dernière sortie</span>
-            </Link>
-            <Link to="/" onClick={handleLinkClick}>
-              Accueil
-            </Link>
-            <Link to="/all-songs" onClick={handleLinkClick}>
-              Tous les titres
-            </Link>
-            <Link to="/contact" onClick={handleLinkClick}>
-              Contact
-            </Link>
-          </nav>
-        </div>
+        <SlidingMenu
+          isOpen={isMenuOpen}
+          latestRelease={latestRelease}
+          onClose={() => setIsMenuOpen(false)}
+        />
       </div>
 
       <div id="center-spacer" className="spacer">
         <Link to="/" className="main-logo-link">
-          <img src={logo_big} alt="Big stemcorp logo" id="mainLogo" />
+          <img src={logo_big} alt={t("navigation.logoAlt")} id="mainLogo" />
         </Link>
       </div>
 

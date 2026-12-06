@@ -1,0 +1,49 @@
+{
+  "navigation": {
+    "latestRelease": "Dernière sortie",
+    "home": "Accueil",
+    "allSongs": "Tous les titres",
+    "contact": "Contact",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "logoAlt": "Logo StemCorp"
+  },
+  "language": {
+    "label": "Langue",
+    "switchToFrench": "Passer en français",
+    "switchToEnglish": "Passer en anglais"
+  },
+  "filter": {
+    "all": "Tout",
+    "album": "Album",
+    "single": "Single",
+    "ep": "EP"
+  },
+  "common": {
+    "loading": "Chargement..."
+  },
+  "songs": {
+    "noneFound": "Aucun titre trouvé."
+  },
+  "song": {
+    "notFound": "Titre introuvable",
+    "coverAlt": "Pochette de {{title}}",
+    "lyrics": "Paroles",
+    "trackList": "Liste des pistes",
+    "noLyrics": "Aucune parole disponible.",
+    "download": "Télécharger {{title}}"
+  },
+  "musicType": {
+    "album": "Album",
+    "single": "Single",
+    "ep": "EP"
+  },
+  "contact": {
+    "business": "Professionnel / Production :",
+    "email": "E-mail :",
+    "social": "Réseaux sociaux :"
+  },
+  "footer": {
+    "copyright": "© {{year}} StemCorp. Tous droits réservés."
+  }
+}

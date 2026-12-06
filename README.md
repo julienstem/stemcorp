@@ -12,11 +12,11 @@ description_eng: "Website for Stemcorp. Contains the full music catalog with lin
 Website for Stemcorp. Contains the full music catalog with links distribution platforms and lyrics as well as socials and contacts
 
 ## How to run
-If you want to run it locally (wich is useless) you can use npm or yarn at the app root such as
+To run the app locally, use npm from the app directory:
 ```
+cd stemcorp-app
+npm ci
 npm run dev
-
-yarn dev
 ```
 
 ## Licence

@@ -1,0 +1,19 @@
+.language-switch {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.language-switch button {
+  padding: 0.25rem 0.5rem;
+  color: var(--color-text-inverse);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.language-switch button.active {
+  color: var(--color-accent-hover);
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
