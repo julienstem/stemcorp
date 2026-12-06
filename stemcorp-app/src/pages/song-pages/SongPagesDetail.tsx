@@ -4,6 +4,7 @@ import { SongPagesLayout } from "./SongPagesLayout";
 import { MusicType, type Music } from "../../type/musicType";
 import { useMusic } from "../../context/useMusic";
 import { formatTrackName } from "../../utils/formatter";
+import { useTranslation } from "react-i18next";
 
 export default function SongPagesDetail() {
   const { parentType, parentTitle, type, title } = useParams<{
@@ -13,11 +14,12 @@ export default function SongPagesDetail() {
     title: string;
   }>();
   const musicContext = useMusic();
+  const { t } = useTranslation();
 
   const songNotFound = () => {
     return (
       <div className="song-not-found">
-        <h1>Song not found</h1>
+        <h1>{t("song.notFound")}</h1>
       </div>
     );
   };

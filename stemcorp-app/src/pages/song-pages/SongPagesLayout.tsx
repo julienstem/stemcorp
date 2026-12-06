@@ -11,12 +11,14 @@ import { formatTrackName } from "../../utils/formatter";
 import { Link } from "react-router-dom";
 import { AiOutlineDownload } from "react-icons/ai";
 import DownloadZipButton from "../../components/download-zip-button/download-zip-button";
+import { useTranslation } from "react-i18next";
 
 interface SongPagesLayoutProps {
   song: Music;
 }
 
 export const SongPagesLayout: React.FC<SongPagesLayoutProps> = ({ song }) => {
+  const { t } = useTranslation();
   const platformIcons: { [key: string]: JSX.Element } = {
     spotify: <FaSpotify className="platform-icon" />,
     applemusic: <BsAppleMusic className="platform-icon" />,
@@ -30,13 +32,15 @@ export const SongPagesLayout: React.FC<SongPagesLayoutProps> = ({ song }) => {
         <div className="song-info">
           <img
             src={song.coverUrl}
-            alt={`${song.title} cover`}
+            alt={t("song.coverAlt", { title: song.title })}
             className="cover-image"
           />
           <div className="song-details">
             <div className="song-text-info">
               <h1 className="song-title">{song.title}</h1>
-              <p className="song-type">{song.type}</p>
+              <p className="song-type">
+                {t(`musicType.${song.type.toLowerCase()}`)}
+              </p>
             </div>
           </div>
         </div>
@@ -71,21 +75,24 @@ interface TrackListDivProps {
 }
 
 const LyricsDiv: React.FC<LyricsDivProps> = ({ lyrics }) => {
+  const { t } = useTranslation();
+
   return (
     <div className="lyrics-container">
-      <h2>Lyrics</h2>
+      <h2>{t("song.lyrics")}</h2>
       <pre className="lyrics">{lyrics}</pre>
     </div>
   );
 };
 
 const TrackListDiv: React.FC<TrackListDivProps> = ({ parent }) => {
+  const { t } = useTranslation();
   const tracks = parent.tracks.map((track) => {
     return track.name;
   });
   return (
     <div className="track-list-container">
-      <h2>Track List</h2>
+      <h2>{t("song.trackList")}</h2>
       <div className="track-list">
         {tracks.map((track, index) => {
           track = formatTrackName(track);
@@ -109,12 +116,17 @@ const TrackListDiv: React.FC<TrackListDivProps> = ({ parent }) => {
   );
 };
 
+const NoLyricsMessage = () => {
+  const { t } = useTranslation();
+  return <p className="no-lyrics">{t("song.noLyrics")}</p>;
+};
+
 const renderBottomSection = (song: Music): JSX.Element | null => {
   if (song.type !== "Single") {
     return <TrackListDiv parent={song} />;
   } else if (song.tracks[0].lyrics) {
     return <LyricsDiv lyrics={song.tracks[0].lyrics} />;
   } else {
-    return <p className="no-lyrics">Pas de paroles disponibles.</p>;
+    return <NoLyricsMessage />;
   }
 };

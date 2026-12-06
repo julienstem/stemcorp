@@ -3,6 +3,7 @@ import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import type { Music, Track } from "../../type/musicType";
 import "./download-zip-button.css";
+import { useTranslation } from "react-i18next";
 
 interface DownloadZipButtonProps {
   music: Music;
@@ -14,6 +15,7 @@ export default function DownloadZipButton({
   children,
 }: DownloadZipButtonProps) {
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
   const filesToZip = [
     {
       url: music.coverUrl,
@@ -56,6 +58,8 @@ export default function DownloadZipButton({
   return (
     <button
       className="download-zip-button"
+      aria-label={t("song.download", { title: music.title })}
+      aria-busy={loading}
       onClick={handleDownload}
       disabled={loading}
     >

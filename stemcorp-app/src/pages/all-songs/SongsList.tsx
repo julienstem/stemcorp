@@ -4,6 +4,7 @@ import SongCard from "../../components/song-card/SongCard";
 import { MusicType } from "../../type/musicType";
 import { useState } from "react";
 import { useMusic } from "../../context/useMusic";
+import { useTranslation } from "react-i18next";
 
 const SelectedType = {
   All: "All",
@@ -16,9 +17,10 @@ export type SelectedType = (typeof SelectedType)[keyof typeof SelectedType];
 
 function SongsList({ currentType }: { currentType: SelectedType }) {
   const { loading, musics } = useMusic();
+  const { t } = useTranslation();
 
   if (loading) {
-    return <div className="loading">Loading...</div>;
+    return <div className="loading">{t("common.loading")}</div>;
   }
 
   const filteredMusics =
@@ -37,7 +39,7 @@ function SongsList({ currentType }: { currentType: SelectedType }) {
       : musics.get(currentType) || [];
 
   if (filteredMusics.length === 0) {
-    return <div className="no-songs">Aucun titre trouvé.</div>;
+    return <div className="no-songs">{t("songs.noneFound")}</div>;
   }
 
   return (
@@ -55,34 +57,36 @@ type TypeSelectorProps = {
 };
 
 function TypeSelector({ value, onChange }: TypeSelectorProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="type-selector">
       <button
         className={value === SelectedType.All ? "active" : ""}
         onClick={() => onChange(SelectedType.All)}
       >
-        Tout
+        {t("filter.all")}
       </button>
 
       <button
         className={value === SelectedType.Album ? "active" : ""}
         onClick={() => onChange(SelectedType.Album)}
       >
-        Album
+        {t("filter.album")}
       </button>
 
       <button
         className={value === SelectedType.Single ? "active" : ""}
         onClick={() => onChange(SelectedType.Single)}
       >
-        Single
+        {t("filter.single")}
       </button>
 
       <button
         className={value === SelectedType.EP ? "active" : ""}
         onClick={() => onChange(SelectedType.EP)}
       >
-        EP
+        {t("filter.ep")}
       </button>
     </div>
   );

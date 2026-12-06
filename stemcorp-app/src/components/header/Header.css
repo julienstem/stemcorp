@@ -58,41 +58,8 @@ body {
 .header-music-icon {
   font-size: 1.5rem;
 }
-.side-menu {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  text-align: left;
 
-  box-sizing: border-box;
-
-  width: 150px;
-  height: 100dvh;
-  position: fixed;
-  top: 0;
-  left: -150px;
-
-  background-color: var(--color-surface-raised);
-  color: var(--color-text-inverse);
-  z-index: 1000;
-  transition: left 0.3s ease;
-}
-
-.side-nav {
-  padding-left: 0.4rem;
-}
-
-a {
-  padding: 0;
-  margin: 0;
-}
-
-.side-menu.open {
-  left: 0;
-}
-
-.close-btn {
+.menu-toggle {
   padding: 0;
   margin: 0;
   background: none;
@@ -102,42 +69,12 @@ a {
   cursor: pointer;
 }
 
-.icon {
+a {
   padding: 0;
   margin: 0;
 }
 
-.side-menu nav {
-  display: flex;
-  flex-direction: column;
-  margin-top: 2rem;
-  gap: 1rem;
-}
-
-.side-menu a {
-  color: var(--color-text-inverse);
-  text-decoration: none;
-  font-size: 1.2rem;
-}
-
-.lastest-release-link {
-  font-size: 1.2rem;
-  font-weight: bold;
-  font-style: italic;
-  color: var(--color-accent-hover);
-  text-shadow: 0 0 1px var(--color-accent-glow);
-}
-
-.menu-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: var(--color-overlay);
-  z-index: 99;
-}
-
-.side-menu {
-  z-index: 100;
+.icon {
+  padding: 0;
+  margin: 0;
 }
