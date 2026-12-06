@@ -8,12 +8,12 @@ body {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  background-color: rgb(5, 5, 5);
-  color: white;
+  background-color: var(--color-surface-dark);
+  color: var(--color-text-inverse);
   text-align: center;
   align-items: center;
   gap: 0.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.458);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 46%);
 }
 
 .spacer {
@@ -50,7 +50,7 @@ body {
 }
 
 .header-link {
-  color: white;
+  color: var(--color-text-inverse);
   text-decoration: none;
   font-size: 1rem;
 }
@@ -73,8 +73,8 @@ body {
   top: 0;
   left: -150px;
 
-  background-color: rgb(52, 51, 51);
-  color: white;
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-inverse);
   z-index: 1000;
   transition: left 0.3s ease;
 }
@@ -97,7 +97,7 @@ a {
   margin: 0;
   background: none;
   border: none;
-  color: white;
+  color: var(--color-text-inverse);
   font-size: 2rem;
   cursor: pointer;
 }
@@ -115,7 +115,7 @@ a {
 }
 
 .side-menu a {
-  color: white;
+  color: var(--color-text-inverse);
   text-decoration: none;
   font-size: 1.2rem;
 }
@@ -124,8 +124,8 @@ a {
   font-size: 1.2rem;
   font-weight: bold;
   font-style: italic;
-  color: rgb(187, 114, 255);
-  text-shadow: 0 0 1px rgba(168, 85, 247, 0.8);
+  color: var(--color-accent-hover);
+  text-shadow: 0 0 1px var(--color-accent-glow);
 }
 
 .menu-backdrop {
@@ -134,7 +134,7 @@ a {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: var(--color-overlay);
   z-index: 99;
 }
 

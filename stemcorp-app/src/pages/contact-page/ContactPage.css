@@ -31,7 +31,7 @@ p {
 }
 
 a {
-  color: var(--highlighted-text-color);
-  text-shadow: 0 0 1px rgba(132, 47, 212, 0.8);
+  color: var(--color-accent);
+  text-shadow: 0 0 1px var(--color-accent-glow);
   text-decoration: none;
 }

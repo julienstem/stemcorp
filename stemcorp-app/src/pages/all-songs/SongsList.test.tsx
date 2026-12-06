@@ -1,14 +1,18 @@
+import { StrictMode } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SongsListWithSelector from "./SongsList";
+import { MusicProvider } from "../../context/MusicContext";
 import { MusicType, type Music } from "../../type/musicType";
 
-const useMusicMock = vi.fn();
+const { musicLoaderMock } = vi.hoisted(() => ({
+  musicLoaderMock: vi.fn(),
+}));
 
-vi.mock("../../context/useMusic", () => ({
-  useMusic: () => useMusicMock(),
+vi.mock("../../utils/songLoader", () => ({
+  default: musicLoaderMock,
 }));
 
 const album: Music = {
@@ -43,31 +47,63 @@ const single: Music = {
   available: true,
 };
 
+const ep: Music = {
+  title: "Twin Activity",
+  coverUrl: "/twin-activity.jpg",
+  platforms: {
+    spotify: "",
+    appleMusic: "",
+    deezer: "",
+    youtube: "",
+    soundcloud: "",
+  },
+  type: MusicType.EP,
+  releaseDate: "2025-01-01",
+  tracks: [],
+  available: true,
+};
+
 describe("SongsListWithSelector", () => {
   beforeEach(() => {
-    useMusicMock.mockReturnValue({
-      loading: false,
-      musics: new Map([
-        [MusicType.ALBUM, [album]],
-        [MusicType.EP, []],
-        [MusicType.SINGLE, [single]],
-      ]),
-    });
+    musicLoaderMock.mockResolvedValue([album, ep, single]);
   });
 
-  it("filtre les sorties par catégorie", async () => {
+  it("n'affiche pas de doublons sous StrictMode et filtre chaque catégorie", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <SongsListWithSelector />
+        <StrictMode>
+          <MusicProvider>
+            <SongsListWithSelector />
+          </MusicProvider>
+        </StrictMode>
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("SERAPHIN")).toBeInTheDocument();
-    expect(screen.getByText("True Religion")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "SERAPHIN" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("heading")).toHaveLength(3);
+    expect(
+      screen.getAllByRole("heading", { name: "SERAPHIN" }),
+    ).toHaveLength(1);
 
     await user.click(screen.getByRole("button", { name: "EP" }));
+    expect(
+      screen.getByRole("heading", { name: "Twin Activity" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("heading")).toHaveLength(1);
 
-    expect(screen.getByText("Aucun titre trouvé.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Album" }));
+    expect(
+      screen.getByRole("heading", { name: "SERAPHIN" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("heading")).toHaveLength(1);
+
+    await user.click(screen.getByRole("button", { name: "Single" }));
+    expect(
+      screen.getByRole("heading", { name: "True Religion" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("heading")).toHaveLength(1);
   });
 });

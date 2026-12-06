@@ -1,7 +1,16 @@
 import type { Music, Track } from "../type/musicType";
 import { MusicType } from "../type/musicType";
 
-async function MusicLoader(): Promise<Music[]> {
+let musicListPromise: Promise<Music[]> | undefined;
+
+function MusicLoader(): Promise<Music[]> {
+  if (!musicListPromise) {
+    musicListPromise = loadMusicList();
+  }
+  return musicListPromise;
+}
+
+async function loadMusicList(): Promise<Music[]> {
   const musicList: Music[] = [];
 
   const songsDir = import.meta.glob("../assets/music/**/songs/*.flac", {
