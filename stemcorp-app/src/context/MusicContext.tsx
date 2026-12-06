@@ -15,14 +15,15 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     MusicLoader().then((data) => {
-      setMusics((currentMusics) => {
-        const newMusicMap = new Map<MusicType, Music[]>(currentMusics);
-        data.forEach((music) => {
-          const currentArray = newMusicMap.get(music.type) || [];
-          newMusicMap.set(music.type, [...currentArray, music]);
-        });
-        return newMusicMap;
+      const newMusicMap = new Map<MusicType, Music[]>([
+        [MusicType.ALBUM, []],
+        [MusicType.EP, []],
+        [MusicType.SINGLE, []],
+      ]);
+      data.forEach((music) => {
+        newMusicMap.get(music.type)?.push(music);
       });
+      setMusics(newMusicMap);
       setLoading(false);
     });
   }, []);

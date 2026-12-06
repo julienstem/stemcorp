@@ -11,7 +11,7 @@ main {
   flex-direction: column;
   flex: 1;
 
-  background: linear-gradient(to bottom, #292929 0%, #242424 55%, #3b0a6e 100%);
+  background: var(--gradient-app);
 }
 
 .app-content {

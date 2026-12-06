@@ -44,7 +44,7 @@
 .song-type {
   margin: -0.5rem 0 0;
   font-size: 1rem;
-  color: #666;
+  color: var(--color-text-muted);
 }
 
 .platforms {
@@ -64,7 +64,7 @@
   flex: 1;
   min-height: 0;
   width: 95%;
-  background-color: #292929;
+  background-color: var(--color-surface);
   border-radius: 30px;
   padding: 2rem;
   padding-top: 1rem;
@@ -75,7 +75,7 @@
 
 .no-lyrics {
   font-style: italic;
-  color: #888;
+  color: var(--color-text-secondary);
   width: 100%;
   flex: 1;
   display: flex;
@@ -92,7 +92,7 @@ h2 {
 .platform-icon {
   width: 30px;
   height: 30px;
-  color: var(--highlighted-text-color);
+  color: var(--color-accent);
 }
 
 .track {

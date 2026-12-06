@@ -10,7 +10,7 @@ const SelectedType = {
   Album: MusicType.ALBUM,
   Single: MusicType.SINGLE,
   EP: MusicType.EP,
-};
+} as const;
 
 export type SelectedType = (typeof SelectedType)[keyof typeof SelectedType];
 
@@ -34,7 +34,7 @@ function SongsList({ currentType }: { currentType: SelectedType }) {
               : 0;
             return dateB - dateA;
           })
-      : musics.get(currentType as unknown as MusicType) || [];
+      : musics.get(currentType) || [];
 
   if (filteredMusics.length === 0) {
     return <div className="no-songs">Aucun titre trouvé.</div>;

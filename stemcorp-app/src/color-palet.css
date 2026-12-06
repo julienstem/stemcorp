@@ -1,0 +1,69 @@
+:root {
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-50: #f7f5fa;
+  --palette-neutral-100: #dedbe3;
+  --palette-neutral-200: #b7b2c2;
+  --palette-neutral-300: #88838f;
+  --palette-neutral-400: #66636d;
+  --palette-neutral-500: #45434b;
+  --palette-neutral-600: #343333;
+  --palette-neutral-700: #292929;
+  --palette-neutral-800: #242424;
+  --palette-neutral-850: #1b1a1e;
+  --palette-neutral-900: #111013;
+  --palette-neutral-950: #050505;
+
+  --palette-violet-50: #f7edff;
+  --palette-violet-100: #ead5ff;
+  --palette-violet-200: #d7b4ff;
+  --palette-violet-300: #c68fff;
+  --palette-violet-400: #bb72ff;
+  --palette-violet-500: #a54bfa;
+  --palette-violet-600: #842fd4;
+  --palette-violet-700: #6c21b8;
+  --palette-violet-800: #54178e;
+  --palette-violet-900: #3b0a6e;
+  --palette-violet-950: #260447;
+
+  --palette-green-500: #39c98a;
+  --palette-green-700: #168454;
+  --palette-yellow-500: #f2bf4b;
+  --palette-yellow-700: #a87516;
+  --palette-red-500: #f26a78;
+  --palette-red-700: #b63446;
+  --palette-blue-500: #63a8f5;
+  --palette-blue-700: #326eb8;
+
+  --color-background: var(--palette-neutral-800);
+  --color-surface: var(--palette-neutral-700);
+  --color-surface-raised: var(--palette-neutral-600);
+  --color-surface-dark: var(--palette-neutral-950);
+  --color-surface-overlay: rgb(5 5 5 / 70%);
+  --color-text-primary: rgb(255 255 255 / 87%);
+  --color-text-inverse: var(--palette-neutral-0);
+  --color-text-secondary: var(--palette-neutral-300);
+  --color-text-muted: var(--palette-neutral-400);
+  --color-border: var(--palette-neutral-500);
+  --color-border-subtle: rgb(255 255 255 / 12%);
+  --color-accent: var(--palette-violet-500);
+  --color-accent-hover: var(--palette-violet-400);
+  --color-accent-strong: var(--palette-violet-600);
+  --color-accent-soft: var(--palette-violet-900);
+  --color-accent-glow: rgb(132 47 212 / 80%);
+  --color-overlay: rgb(0 0 0 / 40%);
+  --color-success: var(--palette-green-500);
+  --color-success-strong: var(--palette-green-700);
+  --color-warning: var(--palette-yellow-500);
+  --color-warning-strong: var(--palette-yellow-700);
+  --color-danger: var(--palette-red-500);
+  --color-danger-strong: var(--palette-red-700);
+  --color-info: var(--palette-blue-500);
+  --color-info-strong: var(--palette-blue-700);
+
+  --gradient-app: linear-gradient(
+    to bottom,
+    var(--color-surface) 0%,
+    var(--color-background) 55%,
+    var(--color-accent-soft) 100%
+  );
+}
