@@ -18,14 +18,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: "yarn" # On utilise le cache Yarn ici
-          cache-dependency-path: stemcorp-app/yarn.lock
+          cache: npm
+          cache-dependency-path: stemcorp-app/package-lock.json
 
       - name: Install and Build 🏗️
         run: |
-          cd stemcorp-app
-          yarn install --frozen-lockfile
-          yarn build
+          npm ci
+          npm run build
           # On génère le 404.html à partir du build propre de Vite
           cp dist/index.html dist/404.html
 
