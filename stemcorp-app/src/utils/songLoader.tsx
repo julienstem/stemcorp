@@ -40,16 +40,23 @@ async function MusicLoader(): Promise<Music[]> {
           : MusicType.SINGLE;
       typeMap.set(projectName, type);
     }
-    const fileUrl = (songsDir[path] as any).default || songsDir[path];
+    const importedSong = songsDir[path] as string | { default?: string };
+    const fileUrl =
+      typeof importedSong === "string"
+        ? importedSong
+        : importedSong.default || "";
     songsMap.get(projectName)?.set(name, fileUrl);
   }
 
   for (const path in coverDir) {
     const projectName = path.split("/")[4];
     if (!coverMap.has(projectName)) {
+      const importedCover = coverDir[path] as string | { default?: string };
       coverMap.set(
         projectName,
-        (coverDir[path] as any).default || coverDir[path],
+        typeof importedCover === "string"
+          ? importedCover
+          : importedCover.default || "",
       );
     }
   }
@@ -80,16 +87,32 @@ async function MusicLoader(): Promise<Music[]> {
     const metaPath = Object.keys(metadataFiles).find((path) =>
       path.includes(`/${projectName}/`),
     );
-    const metaContent: any = metaPath ? metadataFiles[metaPath] : {};
+    const importedMeta = metaPath ? metadataFiles[metaPath] : {};
+    const metaModule = importedMeta as unknown as {
+      default?: {
+        platforms?: Music["platforms"];
+        releaseDate?: string;
+      };
+    };
+    const metaContent = metaModule.default || (importedMeta as {
+      platforms?: Music["platforms"];
+      releaseDate?: string;
+    });
 
-    const data = metaContent.default || metaContent;
+    const data = metaContent;
 
     musicList.push({
       title: projectName,
       coverUrl,
       tracks,
       type,
-      platforms: data.platforms || {},
+      platforms: data.platforms || {
+        spotify: "",
+        appleMusic: "",
+        deezer: "",
+        youtube: "",
+        soundcloud: "",
+      },
       available: true,
       releaseDate: data.releaseDate || "2000-01-01",
     });

@@ -7,7 +7,9 @@ function App() {
   return (
     <main>
       <Header />
-      <AppRoutes />
+      <div className="app-content">
+        <AppRoutes />
+      </div>
       <Footer />
     </main>
   );

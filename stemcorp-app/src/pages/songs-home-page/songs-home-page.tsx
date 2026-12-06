@@ -5,7 +5,7 @@ import MusicLoader from "../../utils/songLoader";
 import type { Music } from "../../type/musicType";
 
 function SongsPage() {
-  const [loadedSongs, setLoadedSongs] = useState<any[]>([]);
+  const [loadedSongs, setLoadedSongs] = useState<Music[]>([]);
 
   useEffect(() => {
     MusicLoader().then((songs) => setLoadedSongs(songs));

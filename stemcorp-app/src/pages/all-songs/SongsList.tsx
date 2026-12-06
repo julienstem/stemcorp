@@ -3,7 +3,7 @@ import "./SongsList.css";
 import SongCard from "../../components/song-card/SongCard";
 import { MusicType } from "../../type/musicType";
 import { useState } from "react";
-import { useMusic } from "../../context/MusicContext";
+import { useMusic } from "../../context/useMusic";
 
 const SelectedType = {
   All: "All",

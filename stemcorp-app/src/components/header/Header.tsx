@@ -3,7 +3,7 @@ import logo_big from "/seraphin stemcorp.png";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { useState } from "react";
 import { IoMdClose } from "react-icons/io";
-import { useMusic } from "../../context/MusicContext";
+import { useMusic } from "../../context/useMusic";
 import { MusicType } from "../../type/musicType";
 import getSongUrl from "../../utils/urlManager";
 import { Link } from "react-router-dom";

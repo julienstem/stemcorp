@@ -1,6 +1,5 @@
 html,
 body {
-  height: 100dvh;
   width: 100%;
   touch-action: pan-x pan-y;
 }
@@ -13,6 +12,19 @@ main {
   flex: 1;
 
   background: linear-gradient(to bottom, #292929 0%, #242424 55%, #3b0a6e 100%);
+}
+
+.app-content {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.app-content > * {
+  width: 100%;
+  min-height: 100%;
+  flex: 1;
 }
 
 footer {

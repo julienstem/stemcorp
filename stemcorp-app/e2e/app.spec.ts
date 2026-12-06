@@ -1,0 +1,23 @@
+import { expect, test } from "@playwright/test";
+
+test("affiche l’accueil et ouvre le menu", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.locator("header")).toBeVisible();
+  await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+  await expect(page.getByRole("link", { name: "Tous les titres" })).toBeVisible();
+});
+
+test("navigue vers les titres et la page contact", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+  await page.getByRole("link", { name: "Tous les titres" }).click();
+
+  await expect(page).toHaveURL(/\/all-songs$/);
+  await expect(page.getByRole("button", { name: "Tout" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+  await page.getByRole("link", { name: "Contact" }).click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.getByRole("heading", { name: "Business / Prod:" })).toBeVisible();
+});

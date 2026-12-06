@@ -15,11 +15,20 @@
 }
 
 html,
-body,
-#root {
-  height: 100%;
-
+body {
+  min-height: 100%;
   background-color: #242424;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
 }
 
 *,

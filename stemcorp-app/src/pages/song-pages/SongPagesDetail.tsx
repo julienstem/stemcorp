@@ -2,7 +2,7 @@ import "./SongPagesDetail.css";
 import { useParams } from "react-router-dom";
 import { SongPagesLayout } from "./SongPagesLayout";
 import { MusicType, type Music } from "../../type/musicType";
-import { useMusic } from "../../context/MusicContext";
+import { useMusic } from "../../context/useMusic";
 import { formatTrackName } from "../../utils/formatter";
 
 export default function SongPagesDetail() {
@@ -12,6 +12,7 @@ export default function SongPagesDetail() {
     type: string;
     title: string;
   }>();
+  const musicContext = useMusic();
 
   const songNotFound = () => {
     return (
@@ -39,7 +40,6 @@ export default function SongPagesDetail() {
     return songNotFound();
   }
 
-  const musicContext = useMusic();
   let song: Music | undefined = undefined;
   if (!parentTitle || !parentType) {
     song = musicContext.musics.get(getMusicType(type))?.find((m) => {
