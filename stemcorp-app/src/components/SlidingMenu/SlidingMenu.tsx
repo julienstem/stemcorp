@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { MusicType, type Music } from "../../type/musicType";
 import getSongUrl from "../../utils/urlManager";
-import LanguageSwitcher from "./LanguageSwitcher";
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 import "./SlidingMenu.css";
 
 type SlidingMenuProps = {

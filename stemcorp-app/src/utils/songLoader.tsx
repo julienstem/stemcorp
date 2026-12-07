@@ -1,6 +1,11 @@
 import type { Music, Track } from "../type/musicType";
 import { MusicType } from "../type/musicType";
 
+interface MusicMetadata {
+  platforms?: Music["platforms"];
+  releaseDate?: string;
+}
+
 let musicListPromise: Promise<Music[]> | undefined;
 
 function MusicLoader(): Promise<Music[]> {
@@ -83,8 +88,24 @@ async function loadMusicList(): Promise<Music[]> {
     }
     const coverUrl = coverMap.get(projectName) || "";
     const type = typeMap.get(projectName) || MusicType.SINGLE;
+    const metaPath = Object.keys(metadataFiles).find((path) =>
+      path.includes(`/${projectName}/`),
+    );
+    const importedMeta = metaPath ? metadataFiles[metaPath] : {};
+    const metaModule = importedMeta as { default?: MusicMetadata } & MusicMetadata;
+    const data = metaModule.default || metaModule;
     const tracks: Track[] = [...songs.entries()]
-      .sort(([keyA], [keyB]) => keyA.localeCompare(keyB))
+      .sort(([keyA], [keyB]) => {
+        const orderA = /^(\d+)_/.exec(keyA);
+        const orderB = /^(\d+)_/.exec(keyB);
+
+        if (orderA && orderB) {
+          return Number(orderA[1]) - Number(orderB[1]) || keyA.localeCompare(keyB);
+        }
+        if (orderA) return -1;
+        if (orderB) return 1;
+        return keyA.localeCompare(keyB);
+      })
       .map(
         ([key, value]): Track => ({
           name: key,
@@ -92,23 +113,6 @@ async function loadMusicList(): Promise<Music[]> {
           fileUrl: value,
         }),
       );
-
-    const metaPath = Object.keys(metadataFiles).find((path) =>
-      path.includes(`/${projectName}/`),
-    );
-    const importedMeta = metaPath ? metadataFiles[metaPath] : {};
-    const metaModule = importedMeta as unknown as {
-      default?: {
-        platforms?: Music["platforms"];
-        releaseDate?: string;
-      };
-    };
-    const metaContent = metaModule.default || (importedMeta as {
-      platforms?: Music["platforms"];
-      releaseDate?: string;
-    });
-
-    const data = metaContent;
 
     musicList.push({
       title: projectName,

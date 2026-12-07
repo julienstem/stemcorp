@@ -28,6 +28,16 @@
   "scrollToTop": {
     "label": "Revenir en haut"
   },
+  "player": {
+    "label": "Lecteur audio",
+    "nowPlaying": "En lecture : {{title}}",
+    "playTrack": "Lire {{title}}",
+    "pauseTrack": "Mettre en pause {{title}}",
+    "previousTrack": "Piste précédente",
+    "nextTrack": "Piste suivante",
+    "close": "Fermer le lecteur",
+    "error": "Impossible de lire ce titre dans ce navigateur."
+  },
   "song": {
     "notFound": "Titre introuvable",
     "coverAlt": "Pochette de {{title}}",

@@ -2,12 +2,12 @@ import "./Header.css";
 import logo_big from "/seraphin stemcorp.png";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { useState } from "react";
-import { useMusic } from "../../context/useMusic";
 import { MusicType } from "../../type/musicType";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { Music } from "../../type/musicType";
-import SlidingMenu from "./SlidingMenu";
+import SlidingMenu from "../SlidingMenu/SlidingMenu";
+import { useMusic } from "../../context/MusicContext/useMusic";
 
 function findLatestRelease(music: Map<MusicType, Music[]>) {
   const releases = [

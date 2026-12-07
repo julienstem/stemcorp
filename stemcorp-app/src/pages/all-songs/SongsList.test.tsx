@@ -4,8 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SongsListWithSelector from "./SongsList";
-import { MusicProvider } from "../../context/MusicContext";
 import { MusicType, type Music } from "../../type/musicType";
+import { MusicProvider } from "../../context/MusicContext/MusicContext";
 
 const { musicLoaderMock } = vi.hoisted(() => ({
   musicLoaderMock: vi.fn(),
@@ -84,9 +84,9 @@ describe("SongsListWithSelector", () => {
       await screen.findByRole("heading", { name: "SERAPHIN" }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("heading")).toHaveLength(3);
-    expect(
-      screen.getAllByRole("heading", { name: "SERAPHIN" }),
-    ).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { name: "SERAPHIN" })).toHaveLength(
+      1,
+    );
 
     await user.click(screen.getByRole("button", { name: "EP" }));
     expect(

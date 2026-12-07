@@ -1,0 +1,102 @@
+.audio-player {
+  position: fixed;
+  z-index: 60;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(16rem, 2fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface-dark);
+  box-shadow: 0 -3px 14px rgb(0 0 0 / 35%);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.2s ease;
+}
+
+.audio-player--active {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.audio-player-title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audio-player audio {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+}
+
+.audio-player-track-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.audio-player-close,
+.audio-player-track-control,
+.track-play-button {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 2.5rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-accent-strong);
+  color: var(--color-text-inverse);
+  cursor: pointer;
+}
+
+.audio-player-close:hover,
+.audio-player-track-control:not(:disabled):hover,
+.track-play-button:hover {
+  background-color: var(--color-accent);
+}
+
+.audio-player-close:focus-visible,
+.audio-player-track-control:focus-visible,
+.track-play-button:focus-visible {
+  outline: 2px solid var(--color-accent-hover);
+  outline-offset: 3px;
+}
+
+.audio-player-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.audio-player-track-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.audio-player-error {
+  grid-column: 1 / -1;
+  color: var(--color-danger);
+}
+
+@media (max-width: 600px) {
+  .audio-player {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem 0.75rem;
+    padding: 0.6rem 0.75rem env(safe-area-inset-bottom);
+  }
+
+  .audio-player audio {
+    grid-column: 1 / -1;
+    height: 2.5rem;
+  }
+}
