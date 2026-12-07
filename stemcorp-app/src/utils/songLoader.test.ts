@@ -28,6 +28,14 @@ describe("MusicLoader", () => {
     ).toBe(MusicType.SINGLE);
   });
 
+  it("trie les pistes numérotées dans l'ordre numérique", () => {
+    const album = musicList.find((music) => music.title === "STEMPCORP");
+
+    expect(album?.tracks.map((track) => Number(track.name.split("_")[0]))).toEqual(
+      Array.from({ length: 12 }, (_, index) => index + 1),
+    );
+  });
+
   it("réutilise le résultat déjà chargé", async () => {
     expect(await MusicLoader()).toBe(musicList);
   });

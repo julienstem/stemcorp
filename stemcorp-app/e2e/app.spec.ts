@@ -78,6 +78,19 @@ test("revient en haut en ouvrant un son depuis une page défilée", async ({ pag
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test("affiche la tracklist d'un album en cartes avec les durées", async ({ page }) => {
+  await page.goto("/songs/album/seraphin");
+
+  const tracks = page.locator(".track-card");
+  await expect(tracks).toHaveCount(12);
+  await expect(tracks.nth(0).locator(".track-number")).toHaveText("01");
+  await expect(tracks.nth(0).locator(".track-title")).toHaveText("SERAPHIN");
+  await expect(tracks.nth(0).locator(".track-duration")).toHaveText("4:00");
+  await expect(tracks.nth(9).locator(".track-number")).toHaveText("10");
+  await expect(tracks.nth(9).locator(".track-title")).toHaveText("BABEL");
+  await expect(tracks.nth(9).locator(".track-duration")).toHaveText("3:40");
+});
+
 test("navigue vers les titres et la page contact", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Ouvrir le menu" }).click();

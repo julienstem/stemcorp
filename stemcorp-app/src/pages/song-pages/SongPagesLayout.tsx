@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 import { AiOutlineDownload } from "react-icons/ai";
 import DownloadZipButton from "../../components/download-zip-button/download-zip-button";
 import { useTranslation } from "react-i18next";
+import { readFlacDuration } from "../../utils/flacMetadata";
 
 interface SongPagesLayoutProps {
   song: Music;
@@ -87,27 +88,63 @@ const LyricsDiv: React.FC<LyricsDivProps> = ({ lyrics }) => {
 
 const TrackListDiv: React.FC<TrackListDivProps> = ({ parent }) => {
   const { t } = useTranslation();
-  const tracks = parent.tracks.map((track) => {
-    return track.name;
-  });
+  const [durations, setDurations] = React.useState<
+    Record<string, number | null>
+  >({});
+
+  React.useEffect(() => {
+    let isCurrent = true;
+    setDurations({});
+
+    parent.tracks.forEach((track) => {
+      void readFlacDuration(track.fileUrl).then(
+        (duration) => {
+          if (isCurrent) {
+            setDurations((current) => ({ ...current, [track.name]: duration }));
+          }
+        },
+        (error: unknown) => {
+          if (isCurrent) {
+            console.error(`Unable to read FLAC duration for "${track.name}"`, error);
+            setDurations((current) => ({ ...current, [track.name]: null }));
+          }
+        },
+      );
+    });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [parent.tracks]);
+
   return (
     <div className="track-list-container">
       <h2>{t("song.trackList")}</h2>
       <div className="track-list">
-        {tracks.map((track, index) => {
-          track = formatTrackName(track);
+        {parent.tracks.map((track, index) => {
+          const title = formatTrackName(track.name);
+          const duration = durations[track.name];
+
           return (
             <Link
               to={getSongUrl(
-                track,
+                title,
                 MusicType.SINGLE,
                 parent.title,
                 parent.type,
               )}
-              key={index}
-              className="track"
+              key={track.name}
+              className="track-card"
             >
-              {track}
+              <span className="track-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="track-title">{title}</span>
+              <span className="track-duration">
+                {typeof duration === "number"
+                  ? formatTrackDuration(duration)
+                  : "—"}
+              </span>
             </Link>
           );
         })}
@@ -115,6 +152,12 @@ const TrackListDiv: React.FC<TrackListDivProps> = ({ parent }) => {
     </div>
   );
 };
+
+function formatTrackDuration(durationSeconds: number): string {
+  const minutes = Math.floor(durationSeconds / 60);
+  const seconds = String(durationSeconds % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
 
 const NoLyricsMessage = () => {
   const { t } = useTranslation();
