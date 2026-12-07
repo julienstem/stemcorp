@@ -91,6 +91,49 @@ test("affiche la tracklist d'un album en cartes avec les durées", async ({ page
   await expect(tracks.nth(9).locator(".track-duration")).toHaveText("3:40");
 });
 
+test("enchaîne la piste suivante d'un album quand la piste se termine", async ({
+  page,
+}) => {
+  await page.goto("/songs/album/seraphin");
+
+  const tracks = page.locator(".track-card");
+  const firstTitle = await tracks.nth(0).locator(".track-title").innerText();
+  const secondTitle = await tracks.nth(1).locator(".track-title").innerText();
+  const thirdTitle = await tracks.nth(2).locator(".track-title").innerText();
+  await tracks
+    .nth(0)
+    .getByRole("button", { name: `Lire ${firstTitle}` })
+    .click();
+
+  const player = page.getByRole("region", { name: "Lecteur audio" });
+  await expect(player).toContainText(`En lecture : ${firstTitle}`);
+  await expect(page.getByRole("button", { name: "Piste précédente" })).toBeDisabled();
+  await page.locator(".audio-player audio").evaluate((audio) => {
+    audio.dispatchEvent(new Event("ended"));
+  });
+
+  await expect(player).toContainText(`En lecture : ${secondTitle}`);
+  await page.getByRole("button", { name: "Piste suivante" }).click();
+  await expect(player).toContainText(`En lecture : ${thirdTitle}`);
+  await page.getByRole("button", { name: "Piste précédente" }).click();
+  await expect(player).toContainText(`En lecture : ${secondTitle}`);
+  await expect(page.locator(".audio-player audio")).toHaveJSProperty(
+    "paused",
+    false,
+  );
+  await page.locator(".audio-player audio").evaluate((audio) => {
+    audio.currentTime = 4;
+    audio.dispatchEvent(new Event("timeupdate"));
+  });
+  await page.getByRole("button", { name: "Piste précédente" }).click();
+  await expect(player).toContainText(`En lecture : ${secondTitle}`);
+  await expect
+    .poll(() =>
+      page.locator(".audio-player audio").evaluate((audio) => audio.currentTime),
+    )
+    .toBeLessThan(3);
+});
+
 test("lit une piste et affiche le mini-lecteur persistant", async ({ page }) => {
   await page.goto("/songs/album/seraphin");
   await page.getByRole("button", { name: "Lire SERAPHIN" }).click();

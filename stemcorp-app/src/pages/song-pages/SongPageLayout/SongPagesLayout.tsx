@@ -112,7 +112,7 @@ const TrackListDiv: React.FC<TrackListDivProps> = ({ parent }) => {
             key={track.name}
             track={track}
             index={index}
-            parent={{ title: parent.title, type: parent.type }}
+            parent={parent}
           />
         ))}
       </div>

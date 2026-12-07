@@ -2,15 +2,20 @@ import { FaPause, FaPlay } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import type { Track } from "../../type/musicType";
 import { useAudioPlayer } from "../../context/AudioPlayer/useAudioPlayer";
+import type { QueuedTrack } from "../../context/AudioPlayer/AudioPlayerContextStore";
 
 interface TrackPlaybackButtonProps {
   track: Track;
   title: string;
+  playlist?: QueuedTrack[];
+  playlistIndex?: number;
 }
 
 export default function TrackPlaybackButton({
   track,
   title,
+  playlist,
+  playlistIndex,
 }: TrackPlaybackButtonProps) {
   const { t } = useTranslation();
   const { currentTrack, isPlaying, toggleTrack } = useAudioPlayer();
@@ -27,7 +32,7 @@ export default function TrackPlaybackButton({
           : t("player.playTrack", { title })
       }
       aria-pressed={isCurrentTrackPlaying}
-      onClick={() => toggleTrack(track, title)}
+      onClick={() => toggleTrack(track, title, playlist, playlistIndex)}
     >
       {isCurrentTrackPlaying ? (
         <FaPause aria-hidden="true" />

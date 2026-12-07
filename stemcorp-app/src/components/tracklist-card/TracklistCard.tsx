@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { MusicType, type Track } from "../../type/musicType";
+import { MusicType, type Music, type Track } from "../../type/musicType";
 import { formatTrackName } from "../../utils/formatter";
 import { readFlacDuration } from "../../utils/flacMetadata";
 import getSongUrl from "../../utils/urlManager";
@@ -10,10 +10,7 @@ import "./TracklistCard.css";
 interface TracklistCardProps {
   track: Track;
   index: number;
-  parent?: {
-    title: string;
-    type: MusicType;
-  };
+  parent?: Pick<Music, "title" | "type" | "tracks">;
 }
 
 export default function TracklistCard({
@@ -23,6 +20,13 @@ export default function TracklistCard({
 }: TracklistCardProps) {
   const [duration, setDuration] = useState<number | null>(null);
   const title = formatTrackName(track.name) || track.name;
+  const playlist =
+    parent?.type === MusicType.ALBUM
+      ? parent.tracks.map((nextTrack) => ({
+          fileUrl: nextTrack.fileUrl,
+          title: formatTrackName(nextTrack.name) || nextTrack.name,
+        }))
+      : [];
 
   useEffect(() => {
     let isCurrent = true;
@@ -51,7 +55,12 @@ export default function TracklistCard({
       <span className="track-number">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <TrackPlaybackButton track={track} title={title} />
+      <TrackPlaybackButton
+        track={track}
+        title={title}
+        playlist={playlist}
+        playlistIndex={parent?.type === MusicType.ALBUM ? index : -1}
+      />
       {parent ? (
         <Link
           to={getSongUrl(title, MusicType.SINGLE, parent.title, parent.type)}

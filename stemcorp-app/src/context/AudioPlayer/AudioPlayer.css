@@ -5,7 +5,7 @@
   bottom: 0;
   left: 0;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) minmax(16rem, 2fr);
+  grid-template-columns: auto minmax(0, 1fr) auto minmax(16rem, 2fr);
   align-items: center;
   gap: 1rem;
   padding: 0.75rem 1rem;
@@ -36,7 +36,14 @@
   height: 2.75rem;
 }
 
+.audio-player-track-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .audio-player-close,
+.audio-player-track-control,
 .track-play-button {
   display: grid;
   width: 2.5rem;
@@ -52,11 +59,13 @@
 }
 
 .audio-player-close:hover,
+.audio-player-track-control:not(:disabled):hover,
 .track-play-button:hover {
   background-color: var(--color-accent);
 }
 
 .audio-player-close:focus-visible,
+.audio-player-track-control:focus-visible,
 .track-play-button:focus-visible {
   outline: 2px solid var(--color-accent-hover);
   outline-offset: 3px;
@@ -69,6 +78,11 @@
   font-size: 1.5rem;
 }
 
+.audio-player-track-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 .audio-player-error {
   grid-column: 1 / -1;
   color: var(--color-danger);
@@ -76,7 +90,7 @@
 
 @media (max-width: 600px) {
   .audio-player {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 0.5rem 0.75rem;
     padding: 0.6rem 0.75rem env(safe-area-inset-bottom);
   }

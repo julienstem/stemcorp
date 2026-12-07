@@ -33,6 +33,8 @@
     "nowPlaying": "Now playing: {{title}}",
     "playTrack": "Play {{title}}",
     "pauseTrack": "Pause {{title}}",
+    "previousTrack": "Previous track",
+    "nextTrack": "Next track",
     "close": "Close player",
     "error": "This track could not be played in this browser."
   },
