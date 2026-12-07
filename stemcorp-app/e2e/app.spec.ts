@@ -8,6 +8,32 @@ test("affiche l’accueil et ouvre le menu", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Tous les titres" })).toBeVisible();
 });
 
+test("garde le header visible et permet de revenir en haut", async ({ page }) => {
+  await page.goto("/");
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
+    )
+    .toBeGreaterThan(800);
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+
+  const scrollToTopButton = page.getByRole("button", { name: "Revenir en haut" });
+  await expect(scrollToTopButton).toBeVisible();
+  const buttonSize = await scrollToTopButton.evaluate((button) => {
+    const { width, height } = button.getBoundingClientRect();
+    return { width, height };
+  });
+  expect(buttonSize.width).toBe(buttonSize.height);
+  await expect(page.locator("header")).toHaveCSS("position", "sticky");
+  await expect
+    .poll(() => page.locator("header").evaluate((header) => header.getBoundingClientRect().top))
+    .toBe(0);
+
+  await scrollToTopButton.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("navigue vers les titres et la page contact", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Ouvrir le menu" }).click();
