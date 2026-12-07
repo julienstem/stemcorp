@@ -1,10 +1,10 @@
 import "./SongPagesDetail.css";
 import { useParams } from "react-router-dom";
-import { SongPagesLayout } from "./SongPagesLayout";
-import { MusicType, type Music } from "../../type/musicType";
-import { useMusic } from "../../context/useMusic";
-import { formatTrackName } from "../../utils/formatter";
+import { SongPagesLayout } from "../SongPageLayout/SongPagesLayout";
+import { MusicType, type Music } from "../../../type/musicType";
+import { formatTrackName } from "../../../utils/formatter";
 import { useTranslation } from "react-i18next";
+import { useMusic } from "../../../context/MusicContext/useMusic";
 
 export default function SongPagesDetail() {
   const { parentType, parentTitle, type, title } = useParams<{

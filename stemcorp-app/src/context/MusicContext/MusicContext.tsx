@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { MusicType, type Music } from "../type/musicType";
-import MusicLoader from "../utils/songLoader";
+import { MusicType, type Music } from "../../type/musicType";
+import MusicLoader from "../../utils/songLoader";
 import { MusicContext } from "./MusicContextStore";
 
 export function MusicProvider({ children }: { children: React.ReactNode }) {

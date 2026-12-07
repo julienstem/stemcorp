@@ -14,6 +14,10 @@ main {
   background: var(--gradient-app);
 }
 
+main.has-audio-player {
+  padding-bottom: var(--audio-player-height, 4.75rem);
+}
+
 .app-content {
   width: 100%;
   flex: 1;
@@ -29,4 +33,10 @@ main {
 
 footer {
   margin-top: auto;
+}
+
+@media (max-width: 600px) {
+  main.has-audio-player {
+    padding-bottom: var(--audio-player-height, 6.5rem);
+  }
 }

@@ -4,13 +4,16 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
 import "./i18n";
 import "./index.css";
-import { MusicProvider } from "./context/MusicContext.tsx";
+import { AudioPlayerProvider } from "./context/AudioPlayer/AudioPlayerContext.tsx";
+import { MusicProvider } from "./context/MusicContext/MusicContext.tsx";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter>
       <MusicProvider>
-        <App />
+        <AudioPlayerProvider>
+          <App />
+        </AudioPlayerProvider>
       </MusicProvider>
     </BrowserRouter>
   </React.StrictMode>,
