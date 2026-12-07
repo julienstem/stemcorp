@@ -34,6 +34,50 @@ test("garde le header visible et permet de revenir en haut", async ({ page }) =>
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test("revient en haut en ouvrant un son depuis une page défilée", async ({ page }) => {
+  await page.goto("/");
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
+    )
+    .toBeGreaterThan(800);
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+
+  const songLinks = page.locator(".songs-list .song-link");
+  const visibleLink = await songLinks.evaluateAll((links) => {
+    const headerBottom =
+      document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+
+    for (let index = 0; index < links.length; index += 1) {
+      const rect = links[index].getBoundingClientRect();
+      const visibleTop = Math.max(rect.top, headerBottom);
+      const visibleBottom = Math.min(rect.bottom, window.innerHeight);
+
+      if (visibleBottom > visibleTop) {
+        return {
+          index,
+          x: rect.width / 2,
+          y: (visibleTop + visibleBottom) / 2 - rect.top,
+        };
+      }
+    }
+
+    return null;
+  });
+
+  if (!visibleLink) {
+    throw new Error("No song link is visible after scrolling the home page");
+  }
+
+  await songLinks
+    .nth(visibleLink.index)
+    .click({ position: { x: visibleLink.x, y: visibleLink.y } });
+  await expect(page).toHaveURL(/\/songs\//);
+  await expect(page.locator("h1.song-title")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("navigue vers les titres et la page contact", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Ouvrir le menu" }).click();
