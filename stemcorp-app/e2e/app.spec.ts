@@ -27,11 +27,32 @@ test("navigue vers les titres et la page contact", async ({ page }) => {
 test("change et mémorise la langue", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+
+  const menu = page.locator("#sliding-menu");
+  const frenchWidth = await menu.evaluate((element) =>
+    element.getBoundingClientRect().width,
+  );
+
   await page.getByRole("button", { name: "Passer en anglais" }).click();
 
   await expect(page.getByRole("link", { name: "Home" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  const englishWidth = await menu.evaluate((element) =>
+    element.getBoundingClientRect().width,
+  );
+  const englishOverflows = await menu.evaluate(
+    (element) => element.scrollWidth > element.clientWidth,
+  );
+  expect(englishWidth).toBe(frenchWidth);
+  expect(englishOverflows).toBe(false);
 
+  await page.getByRole("button", { name: "Switch to French" }).click();
+  const frenchOverflows = await menu.evaluate(
+    (element) => element.scrollWidth > element.clientWidth,
+  );
+  expect(frenchOverflows).toBe(false);
+
+  await page.getByRole("button", { name: "Passer en anglais" }).click();
   await page.reload();
   await page.getByRole("button", { name: "Open menu" }).click();
   await expect(page.getByRole("link", { name: "All releases" })).toBeVisible();
