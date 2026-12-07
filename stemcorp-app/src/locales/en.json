@@ -25,6 +25,9 @@
   "songs": {
     "noneFound": "No releases found."
   },
+  "scrollToTop": {
+    "label": "Back to top"
+  },
   "song": {
     "notFound": "Release not found",
     "coverAlt": "{{title}} cover",

@@ -25,6 +25,9 @@
   "songs": {
     "noneFound": "Aucun titre trouvé."
   },
+  "scrollToTop": {
+    "label": "Revenir en haut"
+  },
   "song": {
     "notFound": "Titre introuvable",
     "coverAlt": "Pochette de {{title}}",
