@@ -1,0 +1,11 @@
+.platforms {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.platform-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--color-accent);
+}

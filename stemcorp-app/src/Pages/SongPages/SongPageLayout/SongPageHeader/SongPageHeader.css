@@ -1,0 +1,87 @@
+.main-data-header {
+  width: 100%;
+  max-width: 76rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.header-song-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.part {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.left-part {
+  height: 100%;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+.back-to-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-accent-strong);
+  color: var(--color-text-inverse);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.back-to-project:hover {
+  background-color: var(--color-accent);
+}
+
+.back-to-project:focus-visible {
+  outline: 2px solid var(--color-accent-hover);
+  outline-offset: 3px;
+}
+
+.song-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.8rem;
+}
+
+.cover-image {
+  width: 150px;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.song-text-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.song-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.song-type {
+  margin: -0.5rem 0 0;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}

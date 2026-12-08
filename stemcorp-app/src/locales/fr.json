@@ -44,7 +44,8 @@
     "lyrics": "Paroles",
     "trackList": "Liste des pistes",
     "noLyrics": "Aucune parole disponible.",
-    "download": "Télécharger {{title}}"
+    "download": "Télécharger {{title}}",
+    "backToProject": "Retour à {{title}}"
   },
   "musicType": {
     "album": "Album",
