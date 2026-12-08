@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { FaStepBackward, FaStepForward } from "react-icons/fa";
+import { IoMdClose } from "react-icons/io";
 import { useTranslation } from "react-i18next";
 import type { Track } from "../../Type/MusicType";
 import {
@@ -177,7 +178,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
             aria-label={t("player.close")}
             onClick={stopPlayback}
           >
-            <span aria-hidden="true">&times;</span>
+            <IoMdClose aria-hidden="true" />
           </button>
         )}
         {currentTrack && (
