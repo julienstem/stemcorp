@@ -44,7 +44,8 @@
     "lyrics": "Lyrics",
     "trackList": "Track List",
     "noLyrics": "Lyrics are not available.",
-    "download": "Download {{title}}"
+    "download": "Download {{title}}",
+    "backToProject": "Back to {{title}}"
   },
   "musicType": {
     "album": "Album",

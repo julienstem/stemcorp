@@ -43,6 +43,7 @@ export default function SongPagesDetail() {
   }
 
   let song: Music | undefined = undefined;
+  let parentProject: Music | undefined;
   if (!parentTitle || !parentType) {
     song = musicContext.musics.get(getMusicType(type))?.find((m) => {
       return m.title.toLowerCase() === title?.toLowerCase();
@@ -56,6 +57,7 @@ export default function SongPagesDetail() {
     if (!parent) {
       return songNotFound();
     }
+    parentProject = parent;
     const track = parent?.tracks.find((m) => {
       return formatTrackName(m.name).toLowerCase() === title?.toLowerCase();
     });
@@ -79,7 +81,7 @@ export default function SongPagesDetail() {
 
   return (
     <div className="song-pages-detail">
-      <SongPagesLayout song={song} />
+      <SongPagesLayout song={song} parentProject={parentProject} />
     </div>
   );
 }
