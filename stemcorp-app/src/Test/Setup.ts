@@ -1,2 +1,2 @@
 import "@testing-library/jest-dom/vitest";
-import "../I18n";
+import "../i18n";

@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
-import "./I18n";
+import "./i18n.ts";
 import "./Index.css";
 import { AudioPlayerProvider } from "./Context/AudioPlayer/AudioPlayerContext.tsx";
 import { MusicProvider } from "./Context/MusicContext/MusicContext.tsx";
