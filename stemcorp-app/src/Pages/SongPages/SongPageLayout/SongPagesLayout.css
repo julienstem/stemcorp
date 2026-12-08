@@ -7,61 +7,6 @@
   align-items: center;
 }
 
-.main-data-header {
-  width: 100%;
-
-  max-width: 76rem;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.header-song-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-}
-
-.part {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.left-part {
-  height: 100%;
-  justify-content: flex-start;
-  align-items: flex-end;
-}
-
-.back-to-project {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1rem;
-  border-radius: 999px;
-  background-color: var(--color-accent-strong);
-  color: var(--color-text-inverse);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s ease;
-}
-
-.back-to-project:hover {
-  background-color: var(--color-accent);
-}
-
-.back-to-project:focus-visible {
-  outline: 2px solid var(--color-accent-hover);
-  outline-offset: 3px;
-}
-
 .single-song-layout {
   gap: 1.25rem;
   padding: 1rem 0;
@@ -73,46 +18,6 @@
   flex-direction: column;
   align-items: center;
   gap: 0.8rem;
-}
-
-.song-info {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.8rem;
-}
-
-.cover-image {
-  width: 150px;
-  height: auto;
-  object-fit: cover;
-  display: block;
-}
-
-.song-text-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-
-.song-title {
-  margin: 0;
-  font-size: 2.5rem;
-}
-
-.song-type {
-  margin: -0.5rem 0 0;
-  font-size: 1rem;
-  color: var(--color-text-muted);
-}
-
-.platforms {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
 }
 
 .single-track-section {
@@ -143,43 +48,6 @@
   max-width: 76rem;
 }
 
-.no-lyrics {
-  font-style: italic;
-  color: var(--color-text-secondary);
-  width: 100%;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-h2 {
-  margin: 0;
-  padding: 0;
-  text-align: center;
-}
-
-.platform-icon {
-  width: 30px;
-  height: 30px;
-  color: var(--color-accent);
-}
-
-.track-list-container {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.track-list {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
 @media (max-width: 600px) {
   .single-song-layout {
     gap: 1rem;
@@ -189,22 +57,4 @@ h2 {
   .bottom-section {
     padding: 1rem;
   }
-}
-
-.lyrics-container {
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.lyrics {
-  width: 100%;
-  text-align: left; /* Aligne le texte au centre si c'est le style voulu */
-  white-space: pre-line; /* Conserve les sauts de ligne naturels des paroles s'il y en a */
-  overflow-wrap: break-word; /* Force le texte à se couper si un mot est trop long */
-  word-break: break-word; /* Sécurité supplémentaire pour les anciens navigateurs */
 }
