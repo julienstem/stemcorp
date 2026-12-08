@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import "./songs-home-page.css";
-import Song from "../../components/song/song";
-import MusicLoader from "../../utils/songLoader";
-import type { Music } from "../../type/musicType";
-import ScrollToTopButton from "../../components/scroll-to-top/ScrollToTopButton";
+import "./SongsHomePage.css";
+import Song from "../../Components/Song/Song";
+import MusicLoader from "../../Utils/SongLoader";
+import type { Music } from "../../Type/MusicType";
+import ScrollToTopButton from "../../Components/ScrollToTop/ScrollToTopButton";
 
 function SongsPage() {
   const [loadedSongs, setLoadedSongs] = useState<Music[]>([]);

@@ -1,4 +1,4 @@
-import type { MusicType } from "../type/musicType";
+import type { MusicType } from "../Type/MusicType";
 
 export default function getSongUrl(
   title: string,

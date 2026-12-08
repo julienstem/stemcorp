@@ -1,10 +1,10 @@
 import "./SongsList.css";
 
-import SongCard from "../../components/song-card/SongCard";
-import { MusicType } from "../../type/musicType";
+import SongCard from "../../Components/SongCard/SongCard";
+import { MusicType } from "../../Type/MusicType";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useMusic } from "../../context/MusicContext/useMusic";
+import { useMusic } from "../../Context/MusicContext/UseMusic";
 
 const SelectedType = {
   All: "All",

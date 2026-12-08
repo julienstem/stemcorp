@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import SongCard from "./SongCard";
-import { MusicType, type Music } from "../../type/musicType";
+import { MusicType, type Music } from "../../Type/MusicType";
 
 describe("SongCard", () => {
   const song: Music = {

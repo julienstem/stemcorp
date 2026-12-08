@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
-import type { Music, Track } from "../../type/musicType";
-import "./download-zip-button.css";
+import type { Music, Track } from "../../Type/MusicType";
+import "./DownloadZipButton.css";
 import { useTranslation } from "react-i18next";
 
 interface DownloadZipButtonProps {

@@ -1,4 +1,4 @@
-import type { Platforms } from "./platformsType";
+import type { Platforms } from "./PlatformsType";
 
 export const MusicType = {
   SINGLE: "Single",

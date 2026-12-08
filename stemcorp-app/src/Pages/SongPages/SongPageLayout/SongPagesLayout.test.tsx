@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { MusicType, type Music } from "../../../type/musicType";
+import { MusicType, type Music } from "../../../Type/MusicType";
 import { SongPagesLayout } from "./SongPagesLayout";
 
-vi.mock("../../../components/tracklist-card/TracklistCard", () => ({
+vi.mock("../../../Components/TracklistCard/TracklistCard", () => ({
   default: () => null,
 }));
 

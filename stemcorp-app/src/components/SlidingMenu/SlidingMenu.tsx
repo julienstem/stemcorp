@@ -1,8 +1,8 @@
 import { IoMdClose } from "react-icons/io";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MusicType, type Music } from "../../type/musicType";
-import getSongUrl from "../../utils/urlManager";
+import { MusicType, type Music } from "../../Type/MusicType";
+import getSongUrl from "../../Utils/UrlManager";
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 import "./SlidingMenu.css";
 

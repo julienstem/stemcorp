@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { MusicType, type Music } from "../type/musicType";
-import MusicLoader from "./songLoader";
+import { MusicType, type Music } from "../Type/MusicType";
+import MusicLoader from "./SongLoader";
 
 describe("MusicLoader", () => {
   let musicList: Music[];

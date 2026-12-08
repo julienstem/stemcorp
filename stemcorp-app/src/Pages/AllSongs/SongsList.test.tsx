@@ -4,14 +4,14 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import SongsListWithSelector from "./SongsList";
-import { MusicType, type Music } from "../../type/musicType";
-import { MusicProvider } from "../../context/MusicContext/MusicContext";
+import { MusicType, type Music } from "../../Type/MusicType";
+import { MusicProvider } from "../../Context/MusicContext/MusicContext";
 
 const { musicLoaderMock } = vi.hoisted(() => ({
   musicLoaderMock: vi.fn(),
 }));
 
-vi.mock("../../utils/songLoader", () => ({
+vi.mock("../../Utils/SongLoader", () => ({
   default: musicLoaderMock,
 }));
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { formatTrackName } from "./formatter";
-import getSongUrl from "./urlManager";
-import { MusicType } from "../type/musicType";
+import { formatTrackName } from "./Formatter";
+import getSongUrl from "./UrlManager";
+import { MusicType } from "../Type/MusicType";
 
 describe("formatTrackName", () => {
   it("retire le numéro de piste", () => {

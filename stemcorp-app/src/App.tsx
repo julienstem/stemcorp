@@ -1,11 +1,11 @@
 import "./App.css";
-import Header from "./components/header/Header";
-import { Footer } from "./components/footer/Footer";
+import Header from "./Components/Header/Header";
+import { Footer } from "./Components/Footer/Footer";
 import { AppRoutes } from "./AppRoute.tsx";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
-import { useAudioPlayer } from "./context/AudioPlayer/useAudioPlayer.ts";
+import { useAudioPlayer } from "./Context/AudioPlayer/UseAudioPlayer.ts";
 
 function App() {
   const { i18n } = useTranslation();

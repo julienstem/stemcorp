@@ -1,8 +1,8 @@
 import { FaPause, FaPlay } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
-import type { Track } from "../../type/musicType";
-import { useAudioPlayer } from "../../context/AudioPlayer/useAudioPlayer";
-import type { QueuedTrack } from "../../context/AudioPlayer/AudioPlayerContextStore";
+import type { Track } from "../../Type/MusicType";
+import { useAudioPlayer } from "../../Context/AudioPlayer/UseAudioPlayer";
+import type { QueuedTrack } from "../../Context/AudioPlayer/AudioPlayerContextStore";
 
 interface TrackPlaybackButtonProps {
   track: Track;

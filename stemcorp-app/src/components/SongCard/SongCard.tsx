@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import "./SongCard.css";
-import type { Music } from "../../type/musicType";
-import getSongUrl from "../../utils/urlManager";
+import type { Music } from "../../Type/MusicType";
+import getSongUrl from "../../Utils/UrlManager";
 
 interface SongCardProps {
   song: Music;

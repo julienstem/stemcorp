@@ -7,7 +7,7 @@ import {
 } from "react";
 import { FaStepBackward, FaStepForward } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
-import type { Track } from "../../type/musicType";
+import type { Track } from "../../Type/MusicType";
 import {
   AudioPlayerContext,
   type CurrentTrack,

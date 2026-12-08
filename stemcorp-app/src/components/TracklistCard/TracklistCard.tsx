@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { MusicType, type Music, type Track } from "../../type/musicType";
-import { formatTrackName } from "../../utils/formatter";
-import { readFlacDuration } from "../../utils/flacMetadata";
-import getSongUrl from "../../utils/urlManager";
-import TrackPlaybackButton from "../audio-player/TrackPlaybackButton";
+import { MusicType, type Music, type Track } from "../../Type/MusicType";
+import { formatTrackName } from "../../Utils/Formatter";
+import { readFlacDuration } from "../../Utils/FlacMetadata";
+import getSongUrl from "../../Utils/UrlManager";
+import TrackPlaybackButton from "../AudioPlayer/TrackPlaybackButton";
 import "./TracklistCard.css";
 
 interface TracklistCardProps {

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import type { MusicType } from "../../type/musicType";
-import getSongUrl from "../../utils/urlManager";
-import "./song.css";
+import type { MusicType } from "../../Type/MusicType";
+import getSongUrl from "../../Utils/UrlManager";
+import "./Song.css";
 
 type SongProps = {
   title: string;

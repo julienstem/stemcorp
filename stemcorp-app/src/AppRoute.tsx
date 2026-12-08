@@ -1,8 +1,8 @@
 import { Routes, Route } from "react-router-dom";
-import SongsPage from "./pages/songs-home-page/songs-home-page";
-import SongPagesDetail from "./pages/song-pages/SongPageDetails/SongPagesDetail";
-import SongsListWithSelector from "./pages/all-songs/SongsList";
-import ContactPage from "./pages/contact-page/ContactPage";
+import SongsPage from "./Pages/SongsHomePage/SongsHomePage";
+import SongPagesDetail from "./Pages/SongPages/SongPageDetails/SongPagesDetail";
+import SongsListWithSelector from "./Pages/AllSongs/SongsList";
+import ContactPage from "./Pages/ContactPage/ContactPage";
 
 export const AppRoutes = () => {
   return (

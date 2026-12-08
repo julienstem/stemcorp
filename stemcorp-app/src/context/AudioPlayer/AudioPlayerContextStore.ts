@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import type { Track } from "../../type/musicType";
+import type { Track } from "../../Type/MusicType";
 
 export interface QueuedTrack {
   fileUrl: string;

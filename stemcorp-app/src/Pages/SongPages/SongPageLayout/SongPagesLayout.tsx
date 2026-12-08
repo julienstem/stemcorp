@@ -1,6 +1,6 @@
 import "./SongPagesLayout.css";
 import React, { type JSX } from "react";
-import { MusicType, type Music } from "../../../type/musicType";
+import { MusicType, type Music } from "../../../Type/MusicType";
 import { FaArrowLeft, FaSpotify } from "react-icons/fa";
 import { BsAppleMusic } from "react-icons/bs";
 import { FaDeezer } from "react-icons/fa";
@@ -8,10 +8,10 @@ import { SiYoutubemusic } from "react-icons/si";
 import { FaSoundcloud } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { AiOutlineDownload } from "react-icons/ai";
-import DownloadZipButton from "../../../components/download-zip-button/download-zip-button";
-import TracklistCard from "../../../components/tracklist-card/TracklistCard";
+import DownloadZipButton from "../../../Components/DownloadZipButton/DownloadZipButton";
+import TracklistCard from "../../../Components/TracklistCard/TracklistCard";
 import { useTranslation } from "react-i18next";
-import getSongUrl from "../../../utils/urlManager";
+import getSongUrl from "../../../Utils/UrlManager";
 
 interface SongPagesLayoutProps {
   song: Music;

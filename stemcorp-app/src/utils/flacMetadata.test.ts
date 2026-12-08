@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseFlacDuration } from "./flacMetadata";
+import { parseFlacDuration } from "./FlacMetadata";
 
 function createFlacHeader(sampleRate: number, durationSeconds: number) {
   const header = new Uint8Array(42);

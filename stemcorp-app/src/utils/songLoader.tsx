@@ -1,5 +1,5 @@
-import type { Music, Track } from "../type/musicType";
-import { MusicType } from "../type/musicType";
+import type { Music, Track } from "../Type/MusicType";
+import { MusicType } from "../Type/MusicType";
 
 interface MusicMetadata {
   platforms?: Music["platforms"];
