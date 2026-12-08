@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
 import "./i18n.ts";
-import "./Index.css";
+import "./index.css";
 import { AudioPlayerProvider } from "./Context/AudioPlayer/AudioPlayerContext.tsx";
 import { MusicProvider } from "./Context/MusicContext/MusicContext.tsx";
 
