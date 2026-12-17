@@ -26,22 +26,25 @@ describe("SongPagesLayout", () => {
   };
 
   it.each([
-    [MusicType.ALBUM, "seraphin"],
-    [MusicType.EP, "twin activity"],
-  ] as const)("links a track page back to its %s", (type, slug) => {
-    render(
-      <MemoryRouter>
-        <SongPagesLayout
-          song={song}
-          parentProject={{ title: slug.toUpperCase(), type }}
-        />
-      </MemoryRouter>,
-    );
+    [MusicType.ALBUM, "SERAPHIN", "seraphin"],
+    [MusicType.EP, "TWIN ACTIVITY", "twin-activity"],
+  ] as const)(
+    "links a track page back to its %s",
+    (type, parentTitle, expectedSlug) => {
+      render(
+        <MemoryRouter>
+          <SongPagesLayout
+            song={song}
+            parentProject={{ title: parentTitle, type }}
+          />
+        </MemoryRouter>,
+      );
 
-    expect(
-      screen.getByRole("link", { name: new RegExp(slug, "i") }),
-    ).toHaveAttribute("href", `/songs/${type.toLowerCase()}/${slug}`);
-  });
+      expect(
+        screen.getByRole("link", { name: new RegExp(parentTitle, "i") }),
+      ).toHaveAttribute("href", `/songs/${type.toLowerCase()}/${expectedSlug}`);
+    },
+  );
 
   it("does not show a project link when the track has no parent project", () => {
     render(

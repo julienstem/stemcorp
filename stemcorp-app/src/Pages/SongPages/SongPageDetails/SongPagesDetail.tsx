@@ -4,11 +4,24 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { SongPagesLayout } from "../SongPageLayout/SongPagesLayout";
 import { MusicType, type Music } from "../../../Type/MusicType";
 import { formatTrackName } from "../../../Utils/Formatter";
-import { extractCoverPalette, type CoverPalette } from "../../../Utils/CoverPalette";
+import {
+  extractCoverPalette,
+  type CoverPalette,
+} from "../../../Utils/CoverPalette";
 import { useTranslation } from "react-i18next";
 import { useMusic } from "../../../Context/MusicContext/UseMusic";
 
 type SongPageStyle = CSSProperties & Record<`--${string}`, string>;
+
+function slugify(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export default function SongPagesDetail() {
   const { parentType, parentTitle, type, title } = useParams<{
@@ -46,24 +59,26 @@ export default function SongPagesDetail() {
     return songNotFound();
   }
 
+  const targetTitle = title ? slugify(title) : undefined;
   let song: Music | undefined = undefined;
   let parentProject: Music | undefined;
   if (!parentTitle || !parentType) {
     song = musicContext.musics.get(getMusicType(type))?.find((m) => {
-      return m.title.toLowerCase() === title?.toLowerCase();
+      return slugify(m.title) === targetTitle;
     });
   } else {
+    const targetParentTitle = slugify(parentTitle);
     const parent = musicContext.musics
       .get(getMusicType(parentType))
       ?.find((m) => {
-        return m.title.toLowerCase() === parentTitle?.toLowerCase();
+        return slugify(m.title) === targetParentTitle;
       });
     if (!parent) {
       return songNotFound();
     }
     parentProject = parent;
     const track = parent?.tracks.find((m) => {
-      return formatTrackName(m.name).toLowerCase() === title?.toLowerCase();
+      return slugify(formatTrackName(m.name)) === targetTitle;
     });
     if (track) {
       song = {
@@ -83,9 +98,7 @@ export default function SongPagesDetail() {
     return songNotFound();
   }
 
-  return (
-    <SongPageWithPalette song={song} parentProject={parentProject} />
-  );
+  return <SongPageWithPalette song={song} parentProject={parentProject} />;
 }
 
 interface SongPageWithPaletteProps {
@@ -117,7 +130,9 @@ function SongPageWithPalette({
         return;
       }
       if (!extractedPalette) {
-        console.warn(`Could not extract a color palette from "${song.coverUrl}".`);
+        console.warn(
+          `Could not extract a color palette from "${song.coverUrl}".`,
+        );
         return;
       }
       setPaletteState({ coverUrl: song.coverUrl, palette: extractedPalette });
