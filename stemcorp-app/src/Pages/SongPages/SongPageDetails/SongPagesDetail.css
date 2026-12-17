@@ -6,6 +6,12 @@
   flex-direction: column;
   align-items: center;
   padding: 1rem;
+  background: linear-gradient(
+    to bottom,
+    var(--song-background-end, var(--color-accent-soft)) 0%,
+    var(--color-background) 55%,
+    var(--song-background-start, var(--color-surface)) 100%
+  );
 }
 
 .song-not-found {

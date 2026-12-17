@@ -1,10 +1,14 @@
 import "./SongPagesDetail.css";
 import { useParams } from "react-router-dom";
+import { useEffect, useState, type CSSProperties } from "react";
 import { SongPagesLayout } from "../SongPageLayout/SongPagesLayout";
 import { MusicType, type Music } from "../../../Type/MusicType";
 import { formatTrackName } from "../../../Utils/Formatter";
+import { extractCoverPalette, type CoverPalette } from "../../../Utils/CoverPalette";
 import { useTranslation } from "react-i18next";
 import { useMusic } from "../../../Context/MusicContext/UseMusic";
+
+type SongPageStyle = CSSProperties & Record<`--${string}`, string>;
 
 export default function SongPagesDetail() {
   const { parentType, parentTitle, type, title } = useParams<{
@@ -80,7 +84,72 @@ export default function SongPagesDetail() {
   }
 
   return (
-    <div className="song-pages-detail">
+    <SongPageWithPalette song={song} parentProject={parentProject} />
+  );
+}
+
+interface SongPageWithPaletteProps {
+  song: Music;
+  parentProject?: Music;
+}
+
+function SongPageWithPalette({
+  song,
+  parentProject,
+}: SongPageWithPaletteProps) {
+  const [paletteState, setPaletteState] = useState<{
+    coverUrl: string;
+    palette: CoverPalette;
+  } | null>(null);
+  const palette =
+    paletteState?.coverUrl === song.coverUrl ? paletteState.palette : null;
+
+  useEffect(() => {
+    if (!song.coverUrl) {
+      return;
+    }
+
+    let active = true;
+    const image = new Image();
+    image.onload = () => {
+      const extractedPalette = extractCoverPalette(image);
+      if (!active) {
+        return;
+      }
+      if (!extractedPalette) {
+        console.warn(`Could not extract a color palette from "${song.coverUrl}".`);
+        return;
+      }
+      setPaletteState({ coverUrl: song.coverUrl, palette: extractedPalette });
+    };
+    image.onerror = (error) => {
+      if (active) {
+        console.warn(`Could not load song cover "${song.coverUrl}".`, error);
+      }
+    };
+    image.src = song.coverUrl;
+
+    return () => {
+      active = false;
+      image.onload = null;
+      image.onerror = null;
+    };
+  }, [song.coverUrl]);
+
+  const style: SongPageStyle | undefined = palette
+    ? {
+        "--color-accent": palette.accent,
+        "--color-accent-hover": palette.accentHover,
+        "--color-accent-strong": palette.accentStrong,
+        "--color-accent-soft": palette.accentSoft,
+        "--color-accent-glow": palette.accentGlow,
+        "--song-background-start": palette.backgroundStart,
+        "--song-background-end": palette.backgroundEnd,
+      }
+    : undefined;
+
+  return (
+    <div className="song-pages-detail" style={style}>
       <SongPagesLayout song={song} parentProject={parentProject} />
     </div>
   );
