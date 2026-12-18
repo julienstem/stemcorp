@@ -2,30 +2,15 @@ import "./Header.css";
 import logo_big from "/seraphin stemcorp.png";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { useState } from "react";
-import { MusicType } from "../../Type/MusicType";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import type { Music } from "../../Type/MusicType";
 import SlidingMenu from "../SlidingMenu/SlidingMenu";
 import { useMusic } from "../../Context/MusicContext/UseMusic";
-
-function findLatestRelease(music: Map<MusicType, Music[]>) {
-  const releases = [
-    music.get(MusicType.ALBUM)?.[0],
-    music.get(MusicType.EP)?.[0],
-    music.get(MusicType.SINGLE)?.[0],
-  ].filter((release): release is Music => Boolean(release));
-
-  return releases.sort(
-    (a, b) =>
-      new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime(),
-  )[0];
-}
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { t } = useTranslation();
-  const latestRelease = findLatestRelease(useMusic().musics);
+  const { latestRelease } = useMusic();
 
   return (
     <header className="header">

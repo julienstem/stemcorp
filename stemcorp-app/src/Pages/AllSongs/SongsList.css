@@ -1,16 +1,18 @@
 .songs-grid {
-  position:relative;
+  width: 100%;
+  height: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  justify-items: center;
   gap: 16px;
-  margin-top:6px;
+  margin-top: 6px;
 }
 
 .songs-list-with-selector {
   box-sizing: border-box;
   height: fit-content;
   width: 100%;
-  padding:16px;
+  padding: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -25,13 +27,13 @@
 }
 
 .type-selector {
-  position:relative;
+  position: relative;
   align-self: flex-start;
   display: flex;
   gap: 8px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--color-border);
-  width : 100%;
+  width: 100%;
 }
 
 .type-selector button {
@@ -54,5 +56,7 @@
 }
 
 .type-selector button {
-  transition: border-bottom 0.2s ease, opacity 0.2s ease;
+  transition:
+    border-bottom 0.2s ease,
+    opacity 0.2s ease;
 }

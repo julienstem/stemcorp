@@ -19,7 +19,7 @@ export default function SongPageHeader({
 
   return (
     <div className="main-data-header">
-      <div className="part left-part">
+      <div className="back-to-project-section">
         {parentProject && parentProject.type !== MusicType.SINGLE ? (
           <Link
             to={getSongUrl(parentProject.title, parentProject.type)}
@@ -32,7 +32,7 @@ export default function SongPageHeader({
           <div className="back-to-project-placeholder" />
         )}
       </div>
-      <div className="header-song-info part">
+      <div className="header-song-info">
         <div className="song-info">
           <img
             src={song.coverUrl}
@@ -50,7 +50,6 @@ export default function SongPageHeader({
         </div>
         <SongPlatformActions song={song} />
       </div>
-      <div className="part" />
     </div>
   );
 }

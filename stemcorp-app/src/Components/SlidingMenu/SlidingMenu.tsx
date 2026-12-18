@@ -1,8 +1,7 @@
 import { IoMdClose } from "react-icons/io";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MusicType, type Music } from "../../Type/MusicType";
-import getSongUrl from "../../Utils/UrlManager";
+import type { Music } from "../../Type/MusicType";
 import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 import "./SlidingMenu.css";
 
@@ -12,11 +11,7 @@ type SlidingMenuProps = {
   onClose: () => void;
 };
 
-export default function SlidingMenu({
-  isOpen,
-  latestRelease,
-  onClose,
-}: SlidingMenuProps) {
+export default function SlidingMenu({ isOpen, onClose }: SlidingMenuProps) {
   const { t } = useTranslation();
 
   return (
@@ -47,13 +42,7 @@ export default function SlidingMenu({
 
         <nav className="side-nav">
           <div className="page-navigator">
-            <Link
-              to={getSongUrl(
-                latestRelease?.title || "",
-                latestRelease?.type || MusicType.ALBUM,
-              )}
-              onClick={onClose}
-            >
+            <Link to="/latest" onClick={onClose}>
               <span className="latest-release-link">
                 {t("navigation.latestRelease")}
               </span>
